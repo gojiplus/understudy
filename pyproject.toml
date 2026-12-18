@@ -161,4 +161,15 @@ builtin = "clear,rare,en-GB_to_en-US"
 # call passes a carrier holding only traceparent, so tracestate is never
 # parsed. Checked 2026-10-24. Remove when google-adk allows
 # opentelemetry-api>=1.45.1.
-audit_ignore = ["CVE-2026-114603"]
+audit_ignore = [
+    "CVE-2026-114603",
+    # orjson advisories PYSEC-2026-4403..4406 (key substitution in loads, heap
+    # overflow in dumps). No fixed release exists: 3.13.0 is the latest and the
+    # last affected version (OSV, checked 2026-12-18). orjson arrives only via
+    # langgraph-sdk, through the optional LangChain/LangGraph extras. Remove
+    # when orjson publishes a fix.
+    "PYSEC-2026-4403",
+    "PYSEC-2026-4404",
+    "PYSEC-2026-4405",
+    "PYSEC-2026-4406",
+]
