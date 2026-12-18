@@ -5,7 +5,7 @@ build-backend = "uv_build"
 [project]
 name = "understudy"
 version = "0.6.0"
-description = "Simulation and trace-based evaluation for agentic systems"
+description = "Test AI agents with simulated multi-turn users and assert on the tool calls they make"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -21,6 +21,7 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Topic :: Software Development :: Testing",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
     "pydantic>=2.12.5",
@@ -52,6 +53,7 @@ Homepage = "https://github.com/gojiplus/understudy"
 Documentation = "https://gojiplus.github.io/understudy"
 Repository = "https://github.com/gojiplus/understudy"
 Issues = "https://github.com/gojiplus/understudy/issues"
+Changelog = "https://github.com/gojiplus/understudy/blob/main/CHANGELOG.md"
 
 [tool.ruff]
 line-length = 88
@@ -159,4 +161,15 @@ builtin = "clear,rare,en-GB_to_en-US"
 # call passes a carrier holding only traceparent, so tracestate is never
 # parsed. Checked 2026-10-24. Remove when google-adk allows
 # opentelemetry-api>=1.45.1.
-audit_ignore = ["CVE-2026-114603"]
+audit_ignore = [
+    "CVE-2026-114603",
+    # orjson advisories PYSEC-2026-4403..4406 (key substitution in loads, heap
+    # overflow in dumps). No fixed release exists: 3.13.0 is the latest and the
+    # last affected version (OSV, checked 2026-12-18). orjson arrives only via
+    # langgraph-sdk, through the optional LangChain/LangGraph extras. Remove
+    # when orjson publishes a fix.
+    "PYSEC-2026-4403",
+    "PYSEC-2026-4404",
+    "PYSEC-2026-4405",
+    "PYSEC-2026-4406",
+]
