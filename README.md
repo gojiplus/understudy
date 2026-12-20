@@ -1,4 +1,6 @@
+<!-- py-canon:title:start -->
 ## understudy: Scenario Testing for AI Agents
+<!-- py-canon:title:end -->
 
 [![PyPI version](https://badge.fury.io/py/understudy.svg)](https://badge.fury.io/py/understudy)
 [![PyPI Downloads](https://static.pepy.tech/personalized-badge/understudy?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/project/understudy)
