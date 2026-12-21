@@ -1,5 +1,5 @@
 <!-- py-canon:title:start -->
-## understudy: Scenario Testing for AI Agents
+# understudy: Scenario Testing for AI Agents
 <!-- py-canon:title:end -->
 
 [![PyPI version](https://badge.fury.io/py/understudy.svg)](https://badge.fury.io/py/understudy)
