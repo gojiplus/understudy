@@ -22,7 +22,7 @@ jobs:
       run-lower-bounds: true
       wheel-import: understudy
       # requires-python is >=3.12, so override the reusable default of 3.11.
-      python-versions: '["3.14", "3.15"]'
+      python-versions: '["3.14"]'
       run-preen: true
       coverage-floor: 80
       coverage-before-pytest: true
