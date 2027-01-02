@@ -1,8 +1,9 @@
 """Framework-independent trace assertions."""
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from .trace import Trace
+if TYPE_CHECKING:
+    from .trace import Trace
 
 
 class AssertionHelpers:

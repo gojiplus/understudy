@@ -1,11 +1,13 @@
 """ADK app plugin for nested tracing and tool interception."""
 
 import inspect
+from typing import TYPE_CHECKING
 
 from google.adk.plugins.base_plugin import BasePlugin
 
-from ..instrumentation import ExecutionRecorder
-from ..mocks import MockToolkit
+if TYPE_CHECKING:
+    from ..instrumentation import ExecutionRecorder
+    from ..mocks import MockToolkit
 
 
 class TestPlugin(BasePlugin):

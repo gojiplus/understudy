@@ -1,9 +1,11 @@
 """Trace: the source of truth for what happened during a rehearsal."""
 
-from datetime import datetime, timedelta
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from pydantic import BaseModel, Field
+
+if TYPE_CHECKING:
+    from datetime import datetime, timedelta
 
 
 class TurnMetrics(BaseModel):

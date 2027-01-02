@@ -2,19 +2,21 @@
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from .batch import BatchExecutor
 from .metrics import MetricRegistry, MetricResult
 from .models import Expectations
-from .trace import Trace
+
+if TYPE_CHECKING:
+    from .trace import Trace
 
 
 @dataclass
 class CheckResult:
     """Result of checking a trace against expectations."""
 
-    checks: list["CheckItem"] = field(default_factory=list)
+    checks: list[CheckItem] = field(default_factory=list)
     metrics: dict[str, MetricResult] = field(default_factory=dict)
 
     @property
@@ -27,7 +29,7 @@ class CheckResult:
         return checks_passed and metrics_passed
 
     @property
-    def failed_checks(self) -> list["CheckItem"]:
+    def failed_checks(self) -> list[CheckItem]:
         """Return only the checks that did not pass."""
         return [c for c in self.checks if not c.passed]
 

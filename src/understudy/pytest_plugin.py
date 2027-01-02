@@ -26,14 +26,16 @@ CLI options:
 """
 
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import pytest
 
 from .models import Scene
 from .runner import run
 from .suite import Suite
-from .trace import Trace
+
+if TYPE_CHECKING:
+    from .trace import Trace
 
 
 def pytest_configure(config: pytest.Config) -> None:

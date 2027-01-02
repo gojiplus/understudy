@@ -2,11 +2,13 @@
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from .models import Persona, Scene
-from .runner import AgentApp
 from .trace import ToolCall, Trace, Turn
+
+if TYPE_CHECKING:
+    from .runner import AgentApp
 
 
 @dataclass

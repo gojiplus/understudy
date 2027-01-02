@@ -4,10 +4,12 @@ import logging
 import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
-from ..mocks import MockToolkit
 from .models import AgenticScene, AgenticTrace, Step, Task
+
+if TYPE_CHECKING:
+    from ..mocks import MockToolkit
 
 logger = logging.getLogger(__name__)
 

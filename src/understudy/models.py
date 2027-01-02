@@ -86,14 +86,14 @@ class Persona(BaseModel):
     # build them. Declared here so they are part of the class rather than names
     # bolted on afterwards -- ClassVar keeps pydantic from reading them as
     # fields, which is what lets the assignment work at all.
-    COOPERATIVE: ClassVar["Persona"]
-    FRUSTRATED_BUT_COOPERATIVE: ClassVar["Persona"]
-    ADVERSARIAL: ClassVar["Persona"]
-    VAGUE: ClassVar["Persona"]
-    IMPATIENT: ClassVar["Persona"]
+    COOPERATIVE: ClassVar[Persona]
+    FRUSTRATED_BUT_COOPERATIVE: ClassVar[Persona]
+    ADVERSARIAL: ClassVar[Persona]
+    VAGUE: ClassVar[Persona]
+    IMPATIENT: ClassVar[Persona]
 
     @classmethod
-    def from_preset(cls, preset: PersonaPreset | str) -> "Persona":
+    def from_preset(cls, preset: PersonaPreset | str) -> Persona:
         """Build a Persona from a preset enum value or its string name."""
         if isinstance(preset, str):
             preset = PersonaPreset(preset)
@@ -152,7 +152,7 @@ class Scene(BaseModel):
     expectations: Expectations = Field(default_factory=Expectations)
 
     @classmethod
-    def from_file(cls, path: str | Path) -> "Scene":
+    def from_file(cls, path: str | Path) -> Scene:
         """Load a scene from a YAML or JSON file.
 
         Args:
@@ -199,7 +199,7 @@ class Scene(BaseModel):
             ) from e
 
     @classmethod
-    def _from_dict(cls, data: dict) -> "Scene":
+    def _from_dict(cls, data: dict) -> Scene:
         """Parse a scene dict, resolving persona presets."""
         persona_raw = data.get("persona")
         if isinstance(persona_raw, str):

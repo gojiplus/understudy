@@ -1,9 +1,11 @@
 """Mock agentic app for testing and demonstration."""
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from understudy import MockToolkit
 from understudy.agentic import StepResult, Task
+
+if TYPE_CHECKING:
+    from understudy import MockToolkit
 
 
 class MockAgenticApp:

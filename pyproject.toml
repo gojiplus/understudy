@@ -9,7 +9,7 @@ description = "Test AI agents with simulated multi-turn users and assert on the 
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 authors = [
     { name = "Gaurav Sood" },
 ]
@@ -18,14 +18,14 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Software Development :: Testing",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
     "pydantic>=2.12.5",
-    "pyyaml>=6.0.2",
+    "pyyaml>=6.0.3",
     "litellm>=1.80.10",
 ]
 
@@ -57,7 +57,7 @@ Changelog = "https://github.com/gojiplus/understudy/blob/main/CHANGELOG.md"
 
 [tool.ruff]
 line-length = 88
-target-version = "py313"
+target-version = "py314"
 
 [tool.ruff.lint]
 external = ["DOC"]

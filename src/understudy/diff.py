@@ -1,9 +1,10 @@
 """Trace diffing for comparing agent behavior across versions."""
 
 from dataclasses import dataclass, field
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from .trace import ToolCall, Trace
+if TYPE_CHECKING:
+    from .trace import ToolCall, Trace
 
 
 @dataclass

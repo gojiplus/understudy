@@ -2,15 +2,18 @@
 
 import logging
 import time
-from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
 from .batch import BatchExecutor
-from .mocks import MockToolkit
-from .models import Scene
 from .trace import AgentExecution, StateSnapshot, ToolCall, Trace, Turn, TurnMetrics
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from .mocks import MockToolkit
+    from .models import Scene
 
 logger = logging.getLogger(__name__)
 
@@ -26,7 +29,7 @@ class AgentApp(Protocol):
         """Initialize the agent session."""
         ...
 
-    def send(self, message: str) -> "AgentResponse":
+    def send(self, message: str) -> AgentResponse:
         """Send a user message and get the agent's response."""
         ...
 

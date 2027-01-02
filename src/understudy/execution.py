@@ -1,17 +1,20 @@
 """Isolated single-turn execution, state fixtures, and checkpoint capture."""
 
 import json
-from collections.abc import Callable
 from copy import deepcopy
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from .mocks import MockToolkit
-from .runner import AgentApp, AgentResponse
 from .trace import Trace, Turn, TurnMetrics
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from .mocks import MockToolkit
+    from .runner import AgentApp, AgentResponse
 
 
 class UnsupportedCapabilityError(ValueError):
@@ -71,7 +74,7 @@ class Checkpoint(BaseModel):
         try:
             if json.loads(json.dumps(value, allow_nan=False)) == value:
                 return value
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             pass
         raise ValueError(
             "Checkpoint state, tool_state, and payload "
@@ -94,7 +97,7 @@ class Checkpoint(BaseModel):
         Path(path).write_text(self.model_dump_json(indent=2), encoding="utf-8")
 
     @classmethod
-    def load(cls, path: str | Path) -> "Checkpoint":
+    def load(cls, path: str | Path) -> Checkpoint:
         """Validate and read a checkpoint from JSON."""
         return cls.model_validate_json(Path(path).read_text(encoding="utf-8"))
 

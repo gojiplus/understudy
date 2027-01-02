@@ -4,9 +4,10 @@ import functools
 import inspect
 from collections.abc import Callable
 from contextvars import ContextVar, Token
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from ..mocks import MockToolkit
+if TYPE_CHECKING:
+    from ..mocks import MockToolkit
 
 _toolkit: ContextVar[MockToolkit | None] = ContextVar("understudy_tools", default=None)
 
@@ -66,7 +67,7 @@ class MockableToolContext:
         self.mocks = mocks
         self._token: Token | None = None
 
-    def __enter__(self) -> "MockableToolContext":
+    def __enter__(self) -> MockableToolContext:
         """Install mocks in the current context."""
         self._token = _toolkit.set(self.mocks)
         return self

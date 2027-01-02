@@ -6,11 +6,13 @@ import shutil
 from abc import ABC, abstractmethod
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from .check import CheckResult
 from .models import Scene
 from .trace import Trace
+
+if TYPE_CHECKING:
+    from .check import CheckResult
 
 
 class FileStorage[T](ABC):
