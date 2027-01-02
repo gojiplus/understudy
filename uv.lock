@@ -2665,7 +2665,7 @@ requires-dist = [
     { name = "fastapi", marker = "extra == 'server'", specifier = ">=0.133.0" },
     { name = "google-adk", marker = "extra == 'adk'", specifier = ">=2.11" },
     { name = "httpx", marker = "extra == 'http'", specifier = ">=0.28.1" },
-    { name = "jinja2", marker = "extra == 'reports'", specifier = ">=3.1.2" },
+    { name = "jinja2", marker = "extra == 'reports'", specifier = ">=3.1.6" },
     { name = "langchain", marker = "extra == 'langchain'", specifier = ">=1.4.4" },
     { name = "langchain-core", marker = "extra == 'langchain'", specifier = ">=1.6.9" },
     { name = "langchain-core", marker = "extra == 'langgraph'", specifier = ">=1.6.9" },

@@ -33,7 +33,7 @@ adk = ["google-adk>=2.11", "python-dotenv>=1.0"]
 http = ["httpx>=0.28.1"]
 langgraph = ["langgraph>=1.2.14", "langchain-core>=1.6.9", "langchain-openai>=0.3.34"]
 server = ["fastapi>=0.133.0", "uvicorn>=0.34.0"]
-reports = ["jinja2>=3.1.2", "click>=8.1.8"]
+reports = ["jinja2>=3.1.6", "click>=8.1.8"]
 all = ["understudy[adk,http,langchain,langgraph,reports,server]"]
 langchain = [
     "langchain>=1.4.4",
