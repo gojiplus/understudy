@@ -1,8 +1,10 @@
 """MockToolkit: mock tool handlers for testing agents."""
 
-from collections.abc import Callable
 from copy import deepcopy
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 
 class ToolError(Exception):

@@ -1,11 +1,12 @@
 """Metric registry: central registry for evaluation metrics."""
 
-from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, ClassVar
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from ..models import Expectations
     from ..trace import Trace
 
@@ -32,7 +33,7 @@ class MetricDefinition:
     """Definition of a registered metric."""
 
     name: str
-    compute_fn: Callable[["Trace", "Expectations"], MetricResult]
+    compute_fn: Callable[[Trace, Expectations], MetricResult]
     description: str = ""
 
 
@@ -46,7 +47,7 @@ class MetricRegistry:
     def register(cls, name: str, description: str = ""):
         """Decorator to register a metric computation function."""
 
-        def decorator(fn: Callable[["Trace", "Expectations"], MetricResult]):
+        def decorator(fn: Callable[[Trace, Expectations], MetricResult]):
             cls._metrics[name] = MetricDefinition(
                 name=name,
                 compute_fn=fn,
@@ -58,7 +59,7 @@ class MetricRegistry:
 
     @classmethod
     def compute(
-        cls, name: str, trace: "Trace", expectations: "Expectations"
+        cls, name: str, trace: Trace, expectations: Expectations
     ) -> MetricResult:
         """Compute a metric by name."""
         if name not in cls._metrics:
@@ -71,7 +72,7 @@ class MetricRegistry:
 
     @classmethod
     def compute_all(
-        cls, names: list[str], trace: "Trace", expectations: "Expectations"
+        cls, names: list[str], trace: Trace, expectations: Expectations
     ) -> dict[str, MetricResult]:
         """Compute multiple metrics."""
         return {name: cls.compute(name, trace, expectations) for name in names}

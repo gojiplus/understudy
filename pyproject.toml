@@ -9,7 +9,7 @@ description = "Test AI agents with simulated multi-turn users and assert on the 
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 authors = [
     { name = "Gaurav Sood" },
 ]
@@ -18,15 +18,14 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Topic :: Software Development :: Testing",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
-    "pydantic>=2.12.5",
-    "pyyaml>=6.0.2",
-    "litellm>=1.80.10",
+    "pydantic>=2.13.0",
+    "pyyaml>=6.0.3",
+    "litellm>=1.103.5",
 ]
 
 [project.optional-dependencies]
@@ -34,7 +33,7 @@ adk = ["google-adk>=2.11", "python-dotenv>=1.0"]
 http = ["httpx>=0.28.1"]
 langgraph = ["langgraph>=1.2.14", "langchain-core>=1.6.9", "langchain-openai>=0.3.34"]
 server = ["fastapi>=0.133.0", "uvicorn>=0.34.0"]
-reports = ["jinja2>=3.1.2", "click>=8.1.8"]
+reports = ["jinja2>=3.1.6", "click>=8.1.8"]
 all = ["understudy[adk,http,langchain,langgraph,reports,server]"]
 langchain = [
     "langchain>=1.4.4",
@@ -57,7 +56,7 @@ Changelog = "https://github.com/gojiplus/understudy/blob/main/CHANGELOG.md"
 
 [tool.ruff]
 line-length = 88
-target-version = "py313"
+target-version = "py314"
 
 [tool.ruff.lint]
 external = ["DOC"]

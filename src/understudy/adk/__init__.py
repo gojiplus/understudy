@@ -5,7 +5,7 @@ import logging
 from copy import deepcopy
 from datetime import UTC, datetime
 from importlib.metadata import version
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..execution import (
     AdapterCapabilities,
@@ -14,9 +14,11 @@ from ..execution import (
     UnsupportedCapabilityError,
 )
 from ..instrumentation import ExecutionRecorder
-from ..mocks import MockToolkit
 from ..runner import AgentApp, AgentResponse
 from ..trace import AgentTransfer, ToolCall
+
+if TYPE_CHECKING:
+    from ..mocks import MockToolkit
 
 logger = logging.getLogger(__name__)
 

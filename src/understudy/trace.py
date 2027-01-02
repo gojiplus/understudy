@@ -1,6 +1,7 @@
 """Trace: the source of truth for what happened during a rehearsal."""
 
-from datetime import datetime, timedelta
+# Pydantic resolves these annotations at runtime.
+from datetime import datetime, timedelta  # noqa: TC003
 from typing import Any
 
 from pydantic import BaseModel, Field

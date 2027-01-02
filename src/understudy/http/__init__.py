@@ -1,15 +1,18 @@
 """HTTP adapter: test deployed ADK agents via REST API."""
 
 import json
-from collections.abc import Iterable
 from datetime import UTC, datetime
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..execution import AdapterCapabilities, UnsupportedCapabilityError
 from ..instrumentation import ExecutionRecorder
-from ..mocks import MockToolkit
 from ..runner import AgentApp, AgentResponse
 from ..trace import AgentTransfer, ToolCall
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
+    from ..mocks import MockToolkit
 
 
 class HTTPApp(AgentApp):

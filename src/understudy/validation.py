@@ -1,10 +1,12 @@
 """Friendly validation error messages for understudy."""
 
 import warnings
-from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from pydantic import ValidationError
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from pydantic import ValidationError
 
 
 class SceneValidationError(Exception):

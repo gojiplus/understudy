@@ -2,9 +2,12 @@
 
 import asyncio
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 from .judge_backends import JudgeBackend, LiteLLMBackend
-from .trace import Trace
+
+if TYPE_CHECKING:
+    from .trace import Trace
 
 FAILURE_ANALYSIS_PROMPT = """\
 You are analyzing why an AI agent conversation failed its evaluation.

@@ -171,7 +171,7 @@ class AgenticTrace(BaseModel):
         return "\n".join(lines)
 
     @classmethod
-    def from_json(cls, data: dict) -> "AgenticTrace":
+    def from_json(cls, data: dict) -> AgenticTrace:
         """Create an AgenticTrace from JSON data."""
         task_data = data.get("task", {})
         task = Task(**task_data)
@@ -213,7 +213,7 @@ class AgenticTrace(BaseModel):
         )
 
     @classmethod
-    def from_file(cls, path: Path | str) -> "AgenticTrace":
+    def from_file(cls, path: Path | str) -> AgenticTrace:
         """Load an AgenticTrace from a JSON file."""
         path = Path(path)
         with path.open() as f:
@@ -234,7 +234,7 @@ class AgenticScene(BaseModel):
     expectations: AgenticExpectations = Field(default_factory=AgenticExpectations)
 
     @classmethod
-    def from_file(cls, path: str | Path) -> "AgenticScene":
+    def from_file(cls, path: str | Path) -> AgenticScene:
         """Load a scene from a YAML or JSON file."""
         path = Path(path)
 
@@ -263,7 +263,7 @@ class AgenticScene(BaseModel):
             ) from e
 
     @classmethod
-    def _from_dict(cls, data: dict) -> "AgenticScene":
+    def _from_dict(cls, data: dict) -> AgenticScene:
         """Parse a scene dict."""
         task_raw = data.get("task")
         if isinstance(task_raw, dict):

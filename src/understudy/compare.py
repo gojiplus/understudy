@@ -1,9 +1,10 @@
 """Compare runs by tag values."""
 
 from dataclasses import dataclass
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from .storage import RunStorage
+if TYPE_CHECKING:
+    from .storage import RunStorage
 
 
 @dataclass

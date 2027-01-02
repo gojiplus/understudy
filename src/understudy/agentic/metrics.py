@@ -1,9 +1,10 @@
 """Metrics: agentic-specific evaluation metrics."""
 
 from dataclasses import dataclass
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from .models import AgenticExpectations, AgenticTrace
+if TYPE_CHECKING:
+    from .models import AgenticExpectations, AgenticTrace
 
 
 @dataclass

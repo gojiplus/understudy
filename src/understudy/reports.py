@@ -1,9 +1,10 @@
 """Reports: generate HTML reports from saved runs."""
 
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from .storage import RunStorage
+if TYPE_CHECKING:
+    from .storage import RunStorage
 
 
 class ReportGenerator:

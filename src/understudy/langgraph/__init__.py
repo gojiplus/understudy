@@ -6,7 +6,7 @@ import logging
 import uuid
 from copy import deepcopy
 from importlib.metadata import version
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..execution import (
     AdapterCapabilities,
@@ -14,10 +14,12 @@ from ..execution import (
     StateFixture,
     UnsupportedCapabilityError,
 )
-from ..mocks import MockToolkit
 from ..runner import AgentApp, AgentResponse
 from ..trace import ToolCall
 from .tools import MockableToolContext, get_mock_toolkit
+
+if TYPE_CHECKING:
+    from ..mocks import MockToolkit
 
 logger = logging.getLogger(__name__)
 

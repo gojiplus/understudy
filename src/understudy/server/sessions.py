@@ -3,12 +3,14 @@
 import uuid
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..models import Expectations, Persona, Scene
 from ..trace import ToolCall, Trace, Turn
-from .models import SceneInput, ToolCallInput
 from .ui_simulator import SimulatorBackend, UISimulator
+
+if TYPE_CHECKING:
+    from .models import SceneInput, ToolCallInput
 
 
 @dataclass

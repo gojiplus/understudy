@@ -6,17 +6,19 @@ but using LangGraph instead of Google ADK.
 Requires: pip install understudy[langgraph]
 """
 
-from typing import Annotated, TypedDict
+from typing import TYPE_CHECKING, Annotated, TypedDict
 
 from langchain_core.messages import AIMessage, BaseMessage, SystemMessage
-from langchain_core.runnables import Runnable
 from langchain_core.tools import tool
 from langgraph.graph import END, StateGraph
 from langgraph.graph.message import add_messages
-from langgraph.graph.state import CompiledStateGraph
 from langgraph.prebuilt import ToolNode
 
 from understudy.langgraph.tools import mockable_tool
+
+if TYPE_CHECKING:
+    from langchain_core.runnables import Runnable
+    from langgraph.graph.state import CompiledStateGraph
 
 
 class AgentState(TypedDict):
