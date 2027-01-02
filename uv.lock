@@ -2673,7 +2673,7 @@ requires-dist = [
     { name = "langgraph", marker = "extra == 'langchain'", specifier = ">=1.2.14" },
     { name = "langgraph", marker = "extra == 'langgraph'", specifier = ">=1.2.14" },
     { name = "litellm", specifier = ">=1.80.10" },
-    { name = "pydantic", specifier = ">=2.12.5" },
+    { name = "pydantic", specifier = ">=2.13.0" },
     { name = "python-dotenv", marker = "extra == 'adk'", specifier = ">=1.0" },
     { name = "pyyaml", specifier = ">=6.0.3" },
     { name = "understudy", extras = ["adk", "http", "langchain", "langgraph", "reports", "server"], marker = "extra == 'all'" },
